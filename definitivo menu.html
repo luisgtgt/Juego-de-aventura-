@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menú con selector (BARRA ROJA) — HTML/CSS + teclado</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: #111829;
+      --ink: #e6edf7;
+      --muted: #a7b4cc;
+      --item-h: 52px;   /* alto de cada opción */
+      --gap: 10px;      /* separación vertical */
+      --pad-x: 16px;    /* padding horizontal de cada item */
+      --bar-left: 8px;  /* margen izquierdo de la barra */
+      --bar-right: 8px; /* margen derecho de la barra */
+    }
+    html,body{height:100%}
+    body{margin:0; font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial; background: radial-gradient(1100px 520px at 20% 0%, #0f213e, transparent 60%), var(--bg); color:var(--ink); display:grid; place-items:center}
+
+    .card{ width:min(560px, 92vw); background: color-mix(in oklab, var(--panel) 92%, black); border:1px solid #1f2c45; border-radius:18px; padding:22px 26px 28px; box-shadow: 0 40px 120px rgba(0,0,0,.55)}
+    .card h1{ font-size: clamp(1.1rem, 1.1rem + .9vw, 1.6rem); margin:0 0 12px }
+    .card p{ margin:0 0 14px; color: var(--muted) }
+
+    /* === MENÚ === */
+    .menu-wrap{ position: relative; display:block; }
+
+    /* BARRA ROJA que se desplaza */
+    .indicator-bar{
+      position:absolute; left: var(--bar-left); right: var(--bar-right); top: 0;
+      height: var(--item-h);
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff1e1e, #c40000 55%, #a40000);
+      box-shadow: 0 6px 18px rgba(255, 40, 40, .35), inset 0 0 0 1px rgba(255,255,255,.06);
+      opacity: .18; /* baja opacidad para que el texto siga legible */
+      pointer-events: none;
+      transform: translateY(var(--active-y, 0));
+      transition: transform .24s cubic-bezier(.22,.78,.22,.99), opacity .2s ease;
+    }
+
+    .menu{ list-style:none; margin:0; padding:0; display:grid; grid-auto-rows: var(--item-h); gap: var(--gap); }
+    .menu a{
+      position:relative; z-index:1; /* por encima de la barra */
+      display:grid; align-items:center; grid-template-columns: auto 1fr auto; gap: 12px; padding: 0 var(--pad-x); height: 100%;
+      border-radius: 14px; text-decoration:none; color:var(--ink); background: #0f1a31; border:1px solid #1a2847;
+      transition: background .2s ease, border-color .2s ease, transform .08s ease; outline: none;
+    }
+    .menu a:hover{ background:#13203d; border-color:#273d6b }
+    .menu a:focus-visible{ box-shadow: 0 0 0 3px rgba(255, 45, 45, .35); border-color:#d53b3b }
+    .menu small{ color:var(--muted) }
+
+    /* ======= LÓGICA CSS ======= */
+    .menu-wrap{ --active-index: 1; }
+    .menu-wrap{ --active-y: calc((var(--active-index) - 1) * (var(--item-h) + var(--gap))); }
+
+    /* Hover actualiza el índice activo (navegación con mouse) */
+    .menu-wrap:has(li:nth-child(1):hover){ --active-index: 1 }
+    .menu-wrap:has(li:nth-child(2):hover){ --active-index: 2 }
+    .menu-wrap:has(li:nth-child(3):hover){ --active-index: 3 }
+    .menu-wrap:has(li:nth-child(4):hover){ --active-index: 4 }
+    .menu-wrap:has(li:nth-child(5):hover){ --active-index: 5 }
+
+    /* También responde si el :hover cae sobre el <a> directamente */
+    .menu-wrap:has(li:nth-child(1) a:hover){ --active-index: 1 }
+    .menu-wrap:has(li:nth-child(2) a:hover){ --active-index: 2 }
+    .menu-wrap:has(li:nth-child(3) a:hover){ --active-index: 3 }
+    .menu-wrap:has(li:nth-child(4) a:hover){ --active-index: 4 }
+    .menu-wrap:has(li:nth-child(5) a:hover){ --active-index: 5 }
+
+    /* Estado fijo usando aria-current="page" (cuando no hay hover) */
+    .menu-wrap:has(li:nth-child(1) a[aria-current="page"]){ --active-index: 1 }
+    .menu-wrap:has(li:nth-child(2) a[aria-current="page"]){ --active-index: 2 }
+    .menu-wrap:has(li:nth-child(3) a[aria-current="page"]){ --active-index: 3 }
+    .menu-wrap:has(li:nth-child(4) a[aria-current="page"]){ --active-index: 4 }
+    .menu-wrap:has(li:nth-child(5) a[aria-current="page"]){ --active-index: 5 }
+
+    /* Fallback simple (si el navegador no soporta :has), al menos resalta el item hovered */
+    .menu li:hover a{ outline: 2px solid rgba(255, 0, 0, .35); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Menú con barra roja deslizante + soporte de teclado</h1>
+    <p>Usa <kbd>↑</kbd>/<kbd>↓</kbd> para moverte, <kbd>Home</kbd>/<kbd>End</kbd> para saltar, y <kbd>Enter</kbd> o <kbd>Espacio</kbd> para activar.</p>
+
+    <div class="menu-wrap" id="menuWrap">
+      <!-- BARRA ROJA (mismo alto que un item) -->
+      <div class="indicator-bar" aria-hidden="true"></div>
+
+      <ul class="menu" role="menu" aria-label="Navegación principal">
+        <li><a role="menuitem" href="#inicio" aria-current="page">🏠 Inicio <small>Portada</small></a></li>
+        <li><a role="menuitem" href="#jugar">🗡️ Jugar <small>Comienza la aventura</small></a></li>
+        <li><a role="menuitem" href="#heroes">🛡️ Héroes <small>Tu escuadrón</small></a></li>
+        <li><a role="menuitem" href="#forja">⚒️ Forja <small>Armas y objetos</small></a></li>
+        <li><a role="menuitem" href="#ajustes">⚙️ Ajustes <small>Preferencias</small></a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:14px">Si quieres que la barra esté a la <em>derecha</em> o que ocupe solo el texto, dime y lo ajusto.</p>
+  </div>
+
+  <script>
+    // Soporte de teclado (roving tabindex) y sincronización con la barra
+    (function(){
+      const wrap = document.getElementById('menuWrap');
+      const links = Array.from(wrap.querySelectorAll('a[role="menuitem"]'));
+
+      // Roving tabindex: solo el activo es tab-focusable
+      function setTabStops(active){
+        links.forEach((a, i)=>{
+          a.tabIndex = (i === active ? 0 : -1);
+        });
+      }
+
+      // Índice inicial: el que tenga aria-current, si no, 0
+      let activeIndex = Math.max(0, links.findIndex(a=> a.getAttribute('aria-current') === 'page'));
+      setTabStops(activeIndex);
+
+      // Asegurar que :has() calcule la posición por defecto
+      wrap.style.setProperty('--active-index', String(activeIndex + 1));
+
+      function move(delta){
+        activeIndex = (activeIndex + delta + links.length) % links.length;
+        wrap.style.setProperty('--active-index', String(activeIndex + 1));
+        setTabStops(activeIndex);
+        links[activeIndex].focus({preventScroll:true});
+      }
+
+      wrap.addEventListener('keydown', (ev)=>{
+        switch(ev.key){
+          case 'ArrowDown': ev.preventDefault(); move(1); break;
+          case 'ArrowUp':   ev.preventDefault(); move(-1); break;
+          case 'Home':      ev.preventDefault(); activeIndex = 0; wrap.style.setProperty('--active-index', '1'); setTabStops(activeIndex); links[0].focus({preventScroll:true}); break;
+          case 'End':       ev.preventDefault(); activeIndex = links.length - 1; wrap.style.setProperty('--active-index', String(links.length)); setTabStops(activeIndex); links[activeIndex].focus({preventScroll:true}); break;
+          case 'Enter':
+          case ' ': // espacio
+            ev.preventDefault(); links[activeIndex].click(); break;
+        }
+      });
+
+      // Sincroniza con foco/hover del mouse
+      links.forEach((a, i)=>{
+        a.addEventListener('mouseenter', ()=>{
+          wrap.style.setProperty('--active-index', String(i + 1));
+        });
+        a.addEventListener('focus', ()=>{
+          activeIndex = i; setTabStops(activeIndex);
+          wrap.style.setProperty('--active-index', String(i + 1));
+        });
+      });
+
+      // Permitir entrar al menú con Tab (enfoca el actual)
+      wrap.addEventListener('focusin', (e)=>{
+        if(!links.includes(document.activeElement)){
+          links[activeIndex].focus({preventScroll:true});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

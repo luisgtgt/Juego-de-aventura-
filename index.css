@@ -1,0 +1,235 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-family: 'Uncial Antiqua', '';
+}
+
+body {
+
+    background-image: url("./background.png");
+
+    background-position: center;
+    background-size: initial;
+
+    header {
+        display: flex;
+        place-content: center;
+
+        div {
+            background-image: url('./escudo.png');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 80px;
+            padding: 30px;
+            transition: transform 0.6s ease;
+
+            a {
+                button {
+                    font-size: 30px;
+                    background: none;
+                }
+            }
+        }
+
+        div:hover {
+            transform: scale(1.5);
+
+        }
+
+    }
+
+    main {
+        .mapa {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            background-image: url("./mapa-h.png");
+            background-repeat: no-repeat;
+            background-position: center -80px;
+
+            background-size: cover;
+
+            div img {
+                width: 400px;
+            }
+
+            .titulo {
+                width: 300px;
+                position: absolute;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                place-items: center;
+
+                img {
+                    width: 250px;
+                }
+
+                .navegacion {
+                    display: flex;
+                    place-content: center;
+                    place-items: center;
+                    text-align: center;
+
+                    li {
+                        list-style-type: none;
+                        font-family: MedievalSharp;
+                        font-size: 25px;
+                        padding: 8px;
+                        transition: transform 0.6s ease;
+
+                        a {
+                            text-decoration: none;
+                            color: inherit;
+
+                        }
+
+                    }
+
+                    li:hover {
+                        transform: scale(1.5);
+                    }
+                }
+            }
+
+            .malos {
+                padding-left: 180px;
+            }
+
+            .heroes {
+                padding-right: 120px;
+            }
+        }
+    }
+
+    .overlay_heroe, .overlay_malos {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+        display: none;
+        /* oculto por defecto */
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        z-index: 999;
+
+        .modal {
+            .eligeheroe{
+                display:flex;
+                justify-content: center;
+                padding: 50px;
+                color: rgb(227, 190, 133);
+            }
+            .cerrar{
+                padding-left: 40px;
+                position:absolute;
+                color:rgb(250, 0, 0);
+                font-size: 40px;
+                text-decoration: none;
+                font-family: Georgia, 'Times New Roman', Times, serif;
+            }
+            .carrusel {
+                width: 100vw;
+                margin: 40px auto;
+                border-radius: 16px;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, .15);
+                overflow: hidden;
+
+            }
+
+            .pista {
+                display: flex;
+                gap: 0;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scroll-behavior: smooth;
+                scrollbar-width: none;
+
+            }
+
+            .pista::-webkit-scrollbar {
+                display: none;
+            }
+
+            .slide {
+                position: relative;
+                flex: 0 0 100%;
+                width: var(--ancho);
+                height: var(--alto);
+                scroll-snap-align: start;
+                display: grid;
+                place-items: center;
+                color: #fff;
+                font-size: 2rem;
+                user-select: none;
+                div{
+                    display:flex;
+                    img{
+                        width: 400px;
+                    }
+                }
+                .datos{
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    width: 600px;
+                    .fila{
+                        display:grid;
+                        grid-template-columns: 1fr 1fr;
+                        justify-content: left;
+                        place-items: center;
+                    }
+                    .barra{
+                        display: flex;
+                        justify-content: center;
+                        background-color: blue;
+                        width: 20px;
+                        height: 10px;
+                    }
+                }
+            }
+
+            .flecha {
+                position: absolute;
+                top: 50%;
+                translate: 0 -50%;
+                width: 44px;
+                height: 44px;
+                display: grid;
+                place-items: center;
+                border-radius: 999px;
+                text-decoration: none;
+                background: rgba(0, 0, 0, .55);
+                color: #fff;
+                font: 700 22px/1 system-ui, Arial, sans-serif;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+            }
+
+            .flecha:hover {
+                background: rgba(0, 0, 0, .75);
+            }
+
+            .prev {
+                left: 10px;
+            }
+
+            .next {
+                right: 10px;
+            }
+        }
+    }
+
+    
+    #overlay_malos:target,
+    #overlay_malos:has(.slide:target) {
+        display: flex;
+        
+    }
+
+    #overlay_heroe:target,
+    #overlay_heroe:has(.slide:target) {
+        display: flex;
+    }
+}

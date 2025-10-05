@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Beginning</title>
+    <link rel="stylesheet" href="./index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+        <div><a href="#overlay_heroe"><button>Heroes</button></a></div>
+        <div><a href=""><button>Home</button></a></div>
+        <div><a href="#overlay_malos"><button>Nemesis</button></a></div>
+    </header>
+    <main>
+        <div class="mapa">
+            <div class="titulo">
+                <img src="./logo.png" alt="">
+                <div class="navegacion">
+
+                    <ul class="menu" role="menu" aria-label="Navegación principal">
+                        <li><a role="menuitem" href="#inicio" aria-current="page">🏠 Inicio
+                                <small>Portada</small></a></li>
+                        <li><a role="menuitem" href="#jugar">🗡️ Jugar <small>Comienza la aventura</small></a></li>
+                        <li><a role="menuitem" href="#heroes">🛡️ Héroes <small>Tu escuadrón</small></a></li>
+                        <li><a role="menuitem" href="#forja">⚒️ Forja <small>Armas y objetos</small></a></li>
+                        <li><a role="menuitem" href="#ajustes">⚙️ Ajustes <small>Preferencias</small></a></li>
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+            <div class="buenos">
+                <img src="./heroe.png" alt="">
+            </div>
+            <div class="malos">
+                <img src="./antogonista.png" alt="">
+            </div>
+        </div>
+    </main>
+
+    <div id="overlay_heroe" class="overlay_heroe" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+        <div class="modal">
+            <h1 class="eligeheroe">Elige tu Heroe</h1>
+            <a href="#" class="cerrar" title="Cerrar">Cerrar</a>
+            <div class="carrusel">
+                <div class="pista">
+                    <section class="slide" id="s1" aria-label="Slide 1">
+                        <div>
+                            <img src="./heroe_1.png" alt="">
+                            <div class="datos">
+                                <div class="fila"><h4>MAGIA</h4><div class="barra magia"></div></div>
+                                <div class="fila"><h4>FUERZA</h4><div class="barra fuerza"></div></div>
+                                <div class="fila"><h4>AGILIDAD</h4><div class="barra agilidad"></div></div>
+                                <div class="fila"><h4>PODER OCULTO</h4><div class="barra poder"></div></div>
+                            </div>
+                        </div>
+                        <a class="flecha next" href="#s2" aria-label="Siguiente">&#10095;</a>
+                    </section>
+                    <section class="slide" id="s2" aria-label="Slide 2">
+                        <a class="flecha prev" href="#s1" aria-label="Anterior">&#10094;</a>
+                        
+                        <div>
+                            <img src="./Mujer.png" alt="">
+                            <div class="datos">
+                                <div class="fila"><h4>MAGIA</h4><div class="barra magia"></div></div>
+                                <div class="fila"><h4>FUERZA</h4><div class="barra fuerza"></div></div>
+                                <div class="fila"><h4>AGILIDAD</h4><div class="barra agilidad"></div></div>
+                                <div class="fila"><h4>PODER OCULTO</h4><div class="barra poder"></div></div>
+                            </div>
+                        </div>
+                        <a class="flecha next" href="#s3" aria-label="Siguiente">&#10095;</a>
+                    </section>
+                    <section class="slide" id="s3" aria-label="Slide 3">
+                        <a class="flecha prev" href="#s2" aria-label="Anterior">&#10094;</a>
+                        <div>
+                            <img src="./lobo.png" alt="">
+                            <div class="datos">
+                                <div class="fila"><h4>MAGIA</h4><div class="barra magia"></div></div>
+                                <div class="fila"><h4>FUERZA</h4><div class="barra fuerza"></div></div>
+                                <div class="fila"><h4>AGILIDAD</h4><div class="barra agilidad"></div></div>
+                                <div class="fila"><h4>PODER OCULTO</h4><div class="barra poder"></div></div>
+                            </div>
+                        </div>
+                        <a class="flecha next" href="#s1" aria-label="Siguiente">&#10095;</a>
+                    </section>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay_malos" class="overlay_malos" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+        <div class="modal">
+            <h1 class="eligeheroe">ELige un Nemesis</h1>
+            <a href="#" class="cerrar" title="Cerrar">Cerrar</a>
+            <div class="carrusel">
+                <div class="pista">
+                    <!-- Slide 1 -->
+                    <section class="slide" id="ms1" aria-label="Slide 1">
+                        <a class="flecha prev" href="#ms3" aria-label="Anterior">&#10094;</a>
+                        <div>
+                            <img src="./malo.png" alt="">
+                            <div class="datos">
+                                <div class="fila"><h4>MAGIA</h4><div class="barra magia"></div></div>
+                                <div class="fila"><h4>FUERZA</h4><div class="barra fuerza"></div></div>
+                                <div class="fila"><h4>AGILIDAD</h4><div class="barra agilidad"></div></div>
+                                <div class="fila"><h4>PODER OCULTO</h4><div class="barra poder"></div></div>
+                            </div>
+                        </div>
+                        <a class="flecha next" href="#ms2" aria-label="Siguiente">&#10095;</a>
+                    </section>
+
+                    <!-- Slide 2 -->
+                    <section class="slide" id="ms2" aria-label="Slide 2">
+                        <a class="flecha prev" href="#ms1" aria-label="Anterior">&#10094;</a>
+                        <div>
+                            <img src="./mujer_mala.png" alt="">
+                            <div class="datos">
+                                <div class="fila"><h4>MAGIA</h4><div class="barra magia"></div></div>
+                                <div class="fila"><h4>FUERZA</h4><div class="barra fuerza"></div></div>
+                                <div class="fila"><h4>AGILIDAD</h4><div class="barra agilidad"></div></div>
+                                <div class="fila"><h4>PODER OCULTO</h4><div class="barra poder"></div></div>
+                            </div>
+                        </div>
+                        <a class="flecha next" href="#ms3" aria-label="Siguiente">&#10095;</a>
+                    </section>
+
+                    <!-- Slide 3 -->
+                    <section class="slide" id="ms3" aria-label="Slide 3">
+                        <a class="flecha prev" href="#ms2" aria-label="Anterior">&#10094;</a>
+                        <div>
+                            <img src="./buo.png" alt="">
+                            <div class="datos">
+                                <div class="fila"><h4>MAGIA</h4><div class="barra magia"></div></div>
+                                <div class="fila"><h4>FUERZA</h4><div class="barra fuerza"></div></div>
+                                <div class="fila"><h4>AGILIDAD</h4><div class="barra agilidad"></div></div>
+                                <div class="fila"><h4>PODER OCULTO</h4><div class="barra poder"></div></div>
+                            </div>
+                        </div>
+                        <a class="flecha next" href="#ms1" aria-label="Siguiente">&#10095;</a>
+                    </section>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+
+    </footer>
+</body>
+
+</html>

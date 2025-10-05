@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal translúcido sin JS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+
+        /* 🔘 El div que dispara el modal */
+        .card-disparador {
+            width: 300px;
+            margin: 100px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .card-disparador a {
+            display: block;
+            padding: 12px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .card-disparador a:hover {
+            background: #0056b3;
+        }
+
+        /* 🪟 Overlay (fondo oscuro translúcido) */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            /* oculto por defecto */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        /* ✨ Cuando el id es el objetivo (target), se muestra */
+        .overlay:target {
+            display: flex;
+        }
+
+        /* 📦 Caja del modal */
+        .modal {
+            background: #ffffffee;
+            /* translúcido */
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            /* límite de altura */
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            overflow: auto;
+            /* permite scroll interno */
+            padding: 20px;
+            position: relative;
+        }
+
+        /* ❌ Botón de cerrar */
+        .cerrar {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            text-decoration: none;
+            font-size: 24px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .cerrar:hover {
+            color: red;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 📍 Disparador del modal -->
+    <div class="card-disparador">
+        <h3>Haz clic para abrir la ventana</h3>
+        <a href="#overlay">Abrir modal</a>
+    </div>
+
+    <!-- 🪟 Overlay + Modal -->
+    <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+        <div class="modal">
+            <a href="#" class="cerrar" title="Cerrar">✕</a>
+            <h2 id="titulo-modal">Ventana translúcida sin JS</h2>
+            <p>✅ Este modal se abre y se cierra sin usar JavaScript, solo con HTML y CSS.</p>
+            <p>✅ Puedes hacer <b>scroll</b> si hay mucho contenido dentro de él.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur euismod, magna a ullamcorper faucibus,
+                justo justo cursus arcu, in mattis sapien velit at lorem. Lorem ipsum dolor sit amet, consectetur
+                adipiscing elit. Pellentesque ac justo et dui sodales dapibus. Donec ut dictum nisl. Duis tristique
+                augue quis mi imperdiet porttitor.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur euismod, magna a ullamcorper faucibus,
+                justo justo cursus arcu, in mattis sapien velit at lorem. Lorem ipsum dolor sit amet, consectetur
+                adipiscing elit. Pellentesque ac justo et dui sodales dapibus. Donec ut dictum nisl. Duis tristique
+                augue quis mi imperdiet porttitor.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur euismod, magna a ullamcorper faucibus,
+                justo justo cursus arcu, in mattis sapien velit at lorem. Lorem ipsum dolor sit amet, consectetur
+                adipiscing elit. Pellentesque ac justo et dui sodales dapibus. Donec ut dictum nisl. Duis tristique
+                augue quis mi imperdiet porttitor.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

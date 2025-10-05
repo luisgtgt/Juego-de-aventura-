@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Carrusel sin JS</title>
+<style>
+  :root {
+    --alto: 320px;
+    --ancho: min(900px, 92vw);
+  }
+
+  body { margin: 0; font-family: system-ui, Arial, sans-serif; background:#f5f5f5; }
+
+  /* Marco del carrusel */
+  .carrusel {
+    width: var(--ancho);
+    margin: 40px auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.15);
+    overflow: hidden; /* oculta lo que se sale verticalmente */
+    background: #fff;
+  }
+
+  /* Pista deslizante */
+  .pista {
+    display: flex;
+    gap: 0;                     /* sin separación entre slides */
+    overflow-x: auto;           /* desplazamiento horizontal */
+    scroll-snap-type: x mandatory; /* encaje por slide */
+    scroll-behavior: smooth;    /* deslizamiento suave */
+    scrollbar-width: none;      /* oculta barra (Firefox) */
+  }
+  .pista::-webkit-scrollbar { display: none; } /* oculta barra (WebKit/Chromium) */
+
+  /* Cada slide ocupa todo el ancho visible */
+  .slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: var(--ancho);
+    height: var(--alto);
+    scroll-snap-align: start;   /* encaje al inicio */
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 2rem;
+    user-select: none;
+  }
+
+  /* Colores de demo */
+  #s1 { background: #0ea5e9; }
+  #s2 { background: #22c55e; }
+  #s3 { background: #f59e0b; color:#222; }
+  #s4 { background: #ef4444; }
+
+  /* Flechas por slide (enlaces) */
+  .flecha {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    text-decoration: none;
+    background: rgba(0,0,0,.55);
+    color: #fff;
+    font: 700 22px/1 system-ui, Arial, sans-serif;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  .flecha:hover { background: rgba(0,0,0,.75); }
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+  /* Indicadores opcionales */
+  .indicadores {
+    display: flex; gap: 8px; justify-content: center; padding: 10px 0 16px;
+  }
+  .indicadores a {
+    width: 10px; height: 10px; border-radius: 999px;
+    background: #d1d5db; display: inline-block; text-indent: -9999px;
+  }
+  .indicadores a:hover { background:#9ca3af; }
+</style>
+</head>
+<body>
+
+<div class="carrusel">
+  <div class="pista">
+    <!-- Slide 1 -->
+    <section class="slide" id="s1" aria-label="Slide 1">
+      <a class="flecha prev" href="#s4" aria-label="Anterior">&#10094;</a>
+      <div>Div 1</div>
+      <a class="flecha next" href="#s2" aria-label="Siguiente">&#10095;</a>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" id="s2" aria-label="Slide 2">
+      <a class="flecha prev" href="#s1" aria-label="Anterior">&#10094;</a>
+      <div>Div 2</div>
+      <a class="flecha next" href="#s3" aria-label="Siguiente">&#10095;</a>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" id="s3" aria-label="Slide 3">
+      <a class="flecha prev" href="#s2" aria-label="Anterior">&#10094;</a>
+      <div>Div 3</div>
+      <a class="flecha next" href="#s4" aria-label="Siguiente">&#10095;</a>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" id="s4" aria-label="Slide 4">
+      <a class="flecha prev" href="#s3" aria-label="Anterior">&#10094;</a>
+      <div>Div 4</div>
+      <a class="flecha next" href="#s1" aria-label="Siguiente">&#10095;</a>
+    </section>
+  </div>
+
+  <!-- Indicadores (opcional) -->
+  <nav class="indicadores" aria-label="Indicadores">
+    <a href="#s1">1</a>
+    <a href="#s2">2</a>
+    <a href="#s3">3</a>
+    <a href="#s4">4</a>
+  </nav>
+</div>
+
+</body>
+</html>
